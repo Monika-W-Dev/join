@@ -1,0 +1,790 @@
+main {
+  background-color: var(--main-bg);
+}
+
+.task-container {
+  max-width: var(--max-dp-width);
+  padding-left: 16px;
+  padding-right: 16px;
+
+  h1 {
+    font-size: clamp(47px 10vw, 61px);
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    padding-top: clamp(32px, 10vw, 110px);
+    padding-bottom: 32px;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+}
+
+.form-task {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.input {
+  font-size: 16px;
+  padding: 10px 21px;
+  cursor: pointer;
+}
+
+.input::placeholder {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+#assigned_to_search::placeholder {
+  color: black;
+}
+
+#category::placeholder,
+#category_edit::placeholder {
+  color: black;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 4px;
+  position: relative;
+}
+
+.input-invalid {
+  border: 1px solid red;
+  color: red;
+}
+
+.input-invalid-past {
+  border: 1px solid red;
+  color: red;
+}
+
+.input-invalid-format {
+  border: 1px solid red;
+  color: red;
+}
+
+.input-section:has(.input-invalid):not(:has(.input-invalid-past)):not(:has(.input-invalid-format))::after {
+  content: "This field is required";
+  position: absolute;
+  bottom: -12px;
+  left: 4px;
+  color: var(--faulty-entry-color);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.input-section:has(.input-invalid-past)::after {
+  content: "Date can not be in the past";
+  position: absolute;
+  bottom: -12px;
+  left: 4px;
+  color: var(--faulty-entry-color);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.input-section:has(.input-invalid-format)::after {
+  content: "Invalid date format";
+  position: absolute;
+  bottom: -12px;
+  left: 4px;
+  color: var(--faulty-entry-color);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.input-section:has(.input-invalid-format)::after {
+  content: "Invalid date format";
+  position: absolute;
+  bottom: -12px;
+  left: 4px;
+  color: #ff3d00;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.form--select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 48px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.priority-group {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.btn--prio {
+  /* flex: 1; */
+  height: 41px;
+  width: clamp(90px, calc(76.857px + 4.107vw), 136px);
+  /* min-width: 50px;
+  max-width: 120px; */
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.urgent-active {
+  background-color: #ff3d00;
+  border-color: #ff3d00;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.medium-active {
+  background-color: #ffa800;
+  border-color: #ffa800;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.low-active {
+  background-color: #7ae229;
+  border-color: #7ae229;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.urgent-active .img-prio,
+.medium-active .img-prio,
+.low-active .img-prio {
+  filter: brightness(0) invert(1);
+  box-shadow: none;
+}
+
+.img-prio {
+  margin-left: 8px;
+  width: clamp(16px, calc(14.857px + 0.357vw), 20px);
+  height: auto;
+}
+
+.low,
+.urgent,
+.medium {
+  height: 15px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.dropdown {
+  color: black;
+  background-color: white;
+}
+
+.select-box {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  background: white;
+}
+
+.assignedTo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logoNameField {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 100ms ease;
+}
+
+.user-item:hover {
+  background: #f0f0f0;
+}
+
+.user-item.selected {
+  background: #2a3647;
+  color: white;
+}
+
+.user-item .initials {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-item.active {
+  background-color: #2a3647;
+  color: white;
+}
+
+.assigned-wrapper {
+  display: flex;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.assigned-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1053af;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+}
+
+.assigned-circle--more {
+  background: #e0e0e0;
+  color: #333;
+  font-weight: 600;
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #f0f0f0;
+}
+
+.description-input {
+  max-width: 463px;
+  width: 100%;
+  min-height: auto;
+  max-height: 270px;
+}
+
+.input {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 1);
+}
+
+/* Date wrapper with calendar icon inside input on the left */
+.date-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-wrapper .input-date {
+  color: var(--input-default-main);
+}
+
+.date-wrapper .input-date:focus,
+.date-wrapper .input-date.has-value {
+  color: black;
+}
+
+.input-date::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.is-firefox .date-icon-btn {
+  display: none;
+}
+
+.date-icon-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.date-icon-btn--right {
+  right: 8px;
+}
+
+.date-icon-img {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.input--section {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input--section .input {
+  padding-right: 100px;
+}
+
+.required::after {
+  content: "*";
+  color: var(--input-required);
+  right: 2px;
+}
+
+.form-info {
+  color: var(--input-required);
+}
+
+.action-btns {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: clamp(8px, 3vw, 16px);
+
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 16px 0;
+}
+
+.btn--secondary {
+  width: 110px;
+  height: 56px;
+  font-size: clamp(16px, calc(14.545px + 0.455vw), 20px);
+  gap: 4px;
+
+  &::after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url("../assets/img/icons/subtask/close.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  &:hover::after {
+    background-image: url("../assets/img/icons/subtask/close-blue.svg");
+  }
+}
+
+.btn--primary {
+  width: 183px;
+  height: 56px;
+  font-size: 20px;
+  gap: 4px;
+  font-weight: 700;
+
+  &::after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background: url("../assets/img/icons/subtask/check-light.svg");
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+}
+
+.app--content {
+  container-type: inline-size;
+}
+
+.toast {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 12px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+.success-message {
+  background-color: var(--primary-color);
+  height: 74px;
+  width: 280px;
+  border-radius: 20px;
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  left: 50%;
+  bottom: -150px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition:
+    bottom 0.2s ease-in,
+    transform 0.2s ease-in;
+}
+
+.success-message span {
+  color: var(--third-text-color);
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.show-animation {
+  animation: slideUpAndStay 0.3s ease-out 0s forwards;
+}
+
+@keyframes slideUpAndStay {
+  0% {
+    bottom: -150px;
+  }
+
+  100% {
+    bottom: 45%;
+    transform: translate(-50%, 50%);
+  }
+}
+
+/* Equal width for Assigned-to, Category, Subtasks in add-task dialog */
+.dat-col .custom-dropdown,
+.dat-col .input--section {
+  max-width: 100%;
+  width: 100%;
+}
+
+.dat-col #assigned_to_dropdown {
+  max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .task-container {
+    margin-left: clamp(16px, 7vw, 96px);
+    padding-right: 16px;
+  }
+
+  h1 {
+    font-size: 47px;
+    white-space: nowrap;
+  }
+
+  .form-task {
+    max-width: 1000px;
+    grid-template-columns: 1fr 10px 1fr;
+    grid-template-rows: auto auto;
+    gap: 32px;
+    grid-template-areas:
+      "left-col divider right-col"
+      "info info info";
+  }
+
+  .left {
+    grid-area: left-col;
+  }
+
+  .right {
+    grid-area: right-col;
+  }
+
+  .divider {
+    grid-area: divider;
+    width: 1px;
+    background-color: var(--input-default-main);
+  }
+
+  .form-info-section {
+    grid-area: info;
+  }
+
+  .form-footer {
+    max-width: 1000px;
+  }
+
+  .btn--prio {
+    height: 56px;
+    max-width: 136px;
+    padding: 12px;
+    font-size: 20px;
+  }
+
+  .urgent-active,
+  .medium-active,
+  .low-active {
+    font-size: 21px;
+  }
+  #assigned_to_dropdown {
+    max-width: 464px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .input--title,
+  .form-footer {
+    position: sticky;
+    background-color: var(--main-bg);
+    z-index: 5;
+  }
+
+  .input--title {
+    top: 0;
+  }
+
+  .form-footer {
+    bottom: 0;
+  }
+
+  .form-info-section {
+    padding-bottom: 32px;
+  }
+
+  .description-input {
+    max-width: calc(100vw - 32px);
+  }
+
+  .priority-group {
+    justify-content: flex-start;
+  }
+  .right {
+    margin-top: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn--primary,
+  .btn--secondary {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 330px) {
+  .task-container {
+    padding: 0;
+  }
+
+  .input--title,
+  .form-task,
+  .form-footer {
+    padding: 0 16px;
+  }
+
+  .priority-group {
+    justify-content: space-evenly;
+    gap: clamp(6px, calc(4.857px + 0.357vw), 10px);
+  }
+}
+
+/* ============================================================
+   CUSTOM DROPDOWN – Assigned To (Suche + Initialen + Checkbox)
+   ============================================================ */
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.custom-dropdown__trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.custom-dropdown__input {
+  width: 100%;
+  padding-right: 48px;
+  cursor: pointer;
+}
+
+.custom-dropdown__toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-dropdown__arrow {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+/* Pfeil dreht sich wenn Dropdown offen ist (JS fügt .open hinzu) */
+.custom-dropdown.open .custom-dropdown__arrow {
+  transform: rotate(-135deg);
+}
+
+.custom-dropdown__list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid var(--input-default-main);
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 550px;
+  overflow-y: auto;
+  height: 250px;
+}
+
+/* Liste sichtbar wenn .open auf .custom-dropdown (per JS) */
+.custom-dropdown.open .custom-dropdown__list {
+  display: block;
+}
+
+.custom-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.custom-dropdown__item:hover {
+  background-color: var(--background-color);
+}
+
+/* Ausgewählter Kontakt (JS fügt .selected hinzu) */
+.custom-dropdown__item.selected {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.custom-dropdown__item.selected:hover {
+  background-color: var(--third-color);
+}
+
+/* Kreis mit Initialen */
+.contact-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.custom-dropdown__item.selected .contact-badge {
+  border: 2px solid white;
+}
+
+.custom-dropdown__name {
+  flex: 1;
+  font-size: 16px;
+}
+
+/* Custom Checkbox */
+.custom-dropdown__checkbox {
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--input-default-main);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  background-color: white;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.custom-dropdown__checkbox:checked {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.custom-dropdown__checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 6px;
+  height: 11px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.custom-dropdown__item.selected .custom-dropdown__checkbox {
+  border-color: white;
+}
+
+/* Gefilterte Items verstecken (JS fügt .hidden hinzu bei Suche) */
+.custom-dropdown__item.hidden {
+  display: none;
+}
+
+/* Category-Dropdown behält originale Größe */
+#category_dropdown .custom-dropdown__list,
+#category_dropdown_edit .custom-dropdown__list {
+  max-height: 220px;
+  height: 100px;
+}

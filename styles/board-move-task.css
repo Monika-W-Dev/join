@@ -1,0 +1,62 @@
+/* =============================================
+   MOVE TASK DROPDOWN
+   ============================================= */
+
+.moveTaskDropdown {
+  position: fixed;
+  z-index: 12;
+  background-color: var(--primary-color);
+  border-radius: 0 20px 20px 20px;
+  padding: 16px;
+  min-width: 113px;
+  box-shadow: 0px 0px 5px 3px #0000000a;
+}
+
+.moveTaskDropdown span {
+  font-family: "Mulish", sans-serif;
+  color: white;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.moveTaskDropdown--label {
+  font-family: "Mulish", sans-serif;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.moveTaskDropdown--list {
+  list-style: none;
+  padding: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn--moveTaskDropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease;
+
+  &:hover {
+    background-color: var(--third-color);
+    border-radius: 8px;
+  }
+}
+
+.moveTaskDropdown--arrow {
+  width: 20px;
+  height: 20px;
+}
